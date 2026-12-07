@@ -10,7 +10,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%2354BEB0' fill-rule='evenodd' d='M256 31 L450.86 143.5 L450.86 368.5 L256 481 L61.14 368.5 L61.14 143.5 Z M284.8 104.8 L176.8 277.6 L248.8 277.6 L220 407.2 L342.4 227.2 L263.2 227.2 L299.2 104.8 Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" media="(prefers-reduced-motion: no-preference)">
 <style>
 
 :root{
@@ -18,7 +19,7 @@
   --mint:#54BEB0; --white:#FFFFFF; --soft:#BFF7EE;
   --line:rgba(191,247,238,.14);
   --gutter:clamp(20px,5vw,64px);
-  --display:'Syne',system-ui,sans-serif;
+  --display:'Archivo',system-ui,sans-serif;
   --text:'Inter',system-ui,-apple-system,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -91,15 +92,12 @@ h1,h2,h3{font-family:var(--display);font-weight:800;color:var(--white);line-heig
 }
 .dot{width:5px;height:5px;border-radius:50%;background:var(--mint);flex:none;box-shadow:0 0 0 3px rgba(84,190,176,.18)}
 .wordmark{
-  font-size:clamp(38px,12.4vw,170px);line-height:.86;letter-spacing:-.04em;text-indent:.02em;
-  margin:22px 0 0;color:var(--white);
+  font-size:clamp(44px,18.4vw,264px);line-height:.82;letter-spacing:-.045em;text-indent:.02em;
+  margin:22px 0 0;color:var(--white);font-weight:900;
 }
 .rule{display:block;width:72px;height:3px;background:var(--mint);margin:26px auto 0;border-radius:2px}
 .hero-sub{max-width:640px;margin:28px auto 0;font-size:clamp(15px,1.5vw,18px);line-height:1.65;color:var(--soft)}
-.hero-ar{
-  max-width:620px;margin:18px auto 0;font-family:'IBM Plex Sans Arabic',var(--text);
-  font-size:clamp(14px,1.35vw,16.5px);line-height:1.9;color:rgba(191,247,238,.72);
-}
+
 .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
 
 .btn{
@@ -154,7 +152,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;color:var(--white);line-heig
 .studio-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,80px);align-items:start}
 .lede{font-size:clamp(17px,1.7vw,21px);line-height:1.6;color:var(--white);margin-bottom:20px}
 .studio-grid p{color:rgba(191,247,238,.78);font-size:15.5px}
-.studio-grid .ar{font-family:'IBM Plex Sans Arabic',var(--text);font-size:15.5px;line-height:2;color:rgba(191,247,238,.72);text-align:right}
+
 .facts{margin-top:30px;border-top:1px solid var(--line)}
 .facts>div{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid var(--line)}
 .facts dt{font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(191,247,238,.55);padding-top:2px}
@@ -187,10 +185,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;color:var(--white);line-heig
   line-height:1.04;letter-spacing:-.025em;color:var(--white);
 }
 .statement-line em{font-style:normal;color:var(--mint)}
-.statement-ar{
-  margin:22px auto 0;font-family:'IBM Plex Sans Arabic',var(--text);
-  font-size:clamp(14px,1.6vw,18px);color:rgba(191,247,238,.7);
-}
+
 
 /* ---------- work ---------- */
 .work-list{border-top:1px solid var(--line)}
@@ -236,7 +231,7 @@ a.work-link:hover .work-name{color:var(--mint)}
 .contact-box h2{margin:18px auto 0;font-size:clamp(30px,5vw,62px);max-width:16ch}
 .contact-sub{max-width:46ch;margin:20px auto 0;font-size:15.5px;color:rgba(191,247,238,.78)}
 .contact-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.contact-ar{margin-top:22px;font-family:'IBM Plex Sans Arabic',var(--text);font-size:14.5px;line-height:1.9;color:rgba(191,247,238,.6)}
+
 
 /* ---------- footer ---------- */
 .footer{
@@ -250,13 +245,13 @@ a.work-link:hover .work-name{color:var(--mint)}
 .footer-links a:hover{color:var(--mint);border-bottom-color:var(--mint)}
 
 /* ---------- reveal ---------- */
-.reveal{opacity:1;transform:none;transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
-.js .reveal{opacity:0;transform:translateY(22px)}
-.reveal.d1{transition-delay:.09s}
-.reveal.d2{transition-delay:.18s}
-.reveal.d3{transition-delay:.27s}
-.reveal.d4{transition-delay:.36s}
-.js .reveal.in{opacity:1;transform:none}
+html.aos-failed [data-aos]{opacity:1!important;transform:none!important}
+.rise{opacity:0;transform:translateY(12px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+.rise.d1{animation-delay:.07s}
+.rise.d2{animation-delay:.14s}
+.rise.d3{animation-delay:.21s}
+.rise.d4{animation-delay:.28s}
+@keyframes rise{to{opacity:1;transform:none}}
 
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
@@ -265,7 +260,6 @@ a.work-link:hover .work-name{color:var(--mint)}
 }
 @media (max-width:900px){
   .studio-grid{grid-template-columns:1fr}
-  .studio-grid .ar{text-align:right}
   .cap{grid-template-columns:1fr;gap:10px;padding:22px 0}
   .cap:hover{padding-left:0}
   .cap-num{display:none}
@@ -287,8 +281,9 @@ a.work-link:hover .work-name{color:var(--mint)}
   .hero-sub{font-size:15px}
   .hero-cta{gap:10px}
   .btn{height:46px;padding:0 20px;font-size:10px}
-  .hero-foot{font-size:8.5px;letter-spacing:.12em;gap:12px}
-  .hero-foot>span{max-width:62%;line-height:1.5}
+  .hero-foot{font-size:8.6px;letter-spacing:.1em;gap:10px;justify-content:flex-start}
+  .hero-foot>span{max-width:none;white-space:nowrap}
+  .scroll-cue{display:none}
   .steps{grid-template-columns:1fr;gap:24px}
   .work-name{font-size:26px}
   .work-desc{font-size:14.5px}
@@ -340,18 +335,17 @@ a.work-link:hover .work-name{color:var(--mint)}
     <span class="rail rail-right" aria-hidden="true">Cairo · EG</span>
 
     <div class="hero-inner">
-      <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>Xoltrim — digital studio</p>
-      <h1 class="wordmark reveal d1">XOLTRIM</h1>
-      <span class="rule reveal d1" aria-hidden="true"></span>
-      <p class="hero-sub reveal d2">Websites and the systems behind them. We design and build both halves: the site people see, and the data, accounts and screens that keep it running.</p>
-      <p class="hero-ar reveal d2" lang="ar" dir="rtl">مواقع وأنظمة بتشغّل شغلك.</p>
-      <div class="hero-cta reveal d3">
+      <p class="eyebrow rise"><span class="dot" aria-hidden="true"></span>Xoltrim — digital studio</p>
+      <h1 class="wordmark rise d1">XOLTRIM</h1>
+      <span class="rule rise d1" aria-hidden="true"></span>
+      <p class="hero-sub rise d2">Websites and the systems behind them. We design and build both halves: the site people see, and the data, accounts and screens that keep it running.</p>
+      <div class="hero-cta rise d3">
         <a class="btn" href="#work">See the work</a>
         <a class="btn btn-ghost" href="#contact">Start a project</a>
       </div>
     </div>
 
-    <div class="hero-foot reveal d4">
+    <div class="hero-foot rise d4">
       <span>A bookstore · a booking platform · an ERP</span>
       <a class="scroll-cue" href="#studio"><span class="cue-line" aria-hidden="true"></span>Scroll</a>
     </div>
@@ -380,7 +374,6 @@ a.work-link:hover .work-name{color:var(--mint)}
         <p>The proof so far is a bookstore, a booking platform and an ERP. Different products, same job: take it from the first sketch to something that runs. We design and build both halves, so nothing gets lost between the mockup and the code.</p>
       </div>
       <div class="reveal d1">
-        <p class="ar" lang="ar" dir="rtl">استوديو رقمي في مصر. بنشتغل بالعربي والإنجليزي، وبناخد المنتج من أول رسمة لحد النظام اللي بيشتغل كل يوم: الواجهة، والبيانات اللي وراها، والشاشات اللي فريقك بيشتغل عليها.</p>
         <dl class="facts">
           <div><dt>Based</dt><dd>Egypt, working remotely</dd></div>
           <div><dt>Languages</dt><dd>Arabic and English</dd></div>
@@ -425,7 +418,6 @@ a.work-link:hover .work-name{color:var(--mint)}
   <!-- STATEMENT -->
   <section class="statement">
     <p class="statement-line reveal">Websites and <em>the systems</em> behind them.</p>
-    <p class="statement-ar reveal d1" lang="ar" dir="rtl">مواقع وأنظمة بتشغّل شغلك.</p>
   </section>
 
   <!-- WORK -->
@@ -454,17 +446,18 @@ a.work-link:hover .work-name{color:var(--mint)}
       </li>
 
       <li class="work reveal">
-        <div class="work-link is-static">
+        <a class="work-link" href="https://nilenites-hg.vercel.app" target="_blank" rel="noopener">
           <span class="work-idx">02</span>
           <div class="work-main">
             <h3 class="work-name">NileNites</h3>
-            <p class="work-desc">Booking platform: rates calculated live as you pick dates, and a printable voucher issued when the booking is confirmed.</p>
-            <ul class="tags"><li>Booking</li><li>Live pricing</li><li>Vouchers</li></ul>
+            <p class="work-desc">A luxury hotel and Nile cruise booking platform in Arabic: hotel and room listings with per-night rates, city and price filters, a booking form that recalculates the total by nights and guests, and instant confirmation with a QR code and booking voucher.</p>
+            <ul class="tags"><li>Booking</li><li>Live pricing</li><li>QR voucher</li></ul>
           </div>
           <div class="work-side">
-            <span class="status none">No public demo</span>
+            <span class="status live"><span class="status-dot" aria-hidden="true"></span>Live</span>
+            <span class="work-go">Visit site <span aria-hidden="true">↗</span></span>
           </div>
-        </div>
+        </a>
       </li>
 
       <li class="work reveal">
@@ -598,7 +591,6 @@ a.work-link:hover .work-name{color:var(--mint)}
         <a class="btn btn-big" href="https://wa.me/201285645073" target="_blank" rel="noopener">WhatsApp +20 128 564 5073</a>
         <a class="btn btn-ghost btn-big" href="https://www.instagram.com/xoltrim_studio/" target="_blank" rel="noopener">@xoltrim_studio</a>
       </div>
-      <p class="contact-ar" lang="ar" dir="rtl">عندك فكرة؟ ابعتلنا تفاصيل المشروع وهنرد عليك في نفس اليوم.</p>
     </div>
   </section>
 
@@ -616,6 +608,7 @@ a.work-link:hover .work-name{color:var(--mint)}
   </div>
 </footer>
 
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script>
 (function () {
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -634,25 +627,29 @@ a.work-link:hover .work-name{color:var(--mint)}
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  /* reveal on scroll */
-  var items = document.querySelectorAll('.reveal');
-  if (reduced || !('IntersectionObserver' in window)) {
-    items.forEach(function (el) { el.classList.add('in'); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    items.forEach(function (el) { io.observe(el); });
-    /* safety net: never leave content hidden */
-    window.setTimeout(function () {
-      items.forEach(function (el) { el.classList.add('in'); });
-    }, 1800);
+  /* Animate on Scroll: map the reveal classes, then let AOS drive them */
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reveals = document.querySelectorAll('.reveal');
+  reveals.forEach(function (el) {
+    var delay = 0;
+    if (el.classList.contains('d1')) delay = 60;
+    else if (el.classList.contains('d2')) delay = 120;
+    else if (el.classList.contains('d3')) delay = 180;
+    else if (el.classList.contains('d4')) delay = 240;
+    el.setAttribute('data-aos', 'fade-up');
+    el.setAttribute('data-aos-duration', '520');
+    el.setAttribute('data-aos-offset', '40');
+    el.setAttribute('data-aos-easing', 'ease-out-cubic');
+    el.setAttribute('data-aos-once', 'true');
+    if (delay) el.setAttribute('data-aos-delay', String(delay));
+  });
+  if (!reducedMotion && window.AOS) {
+    window.AOS.init({ duration: 520, easing: 'ease-out-cubic', offset: 40, once: true, disable: false });
   }
+  /* if the AOS script never arrives, nothing stays hidden */
+  window.setTimeout(function () {
+    if (!window.AOS) document.documentElement.classList.add('aos-failed');
+  }, 2000);
 
   /* pointer spotlight (fine pointers only) */
   var spot = document.getElementById('spotlight');
