@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xoltrim — Digital Studio</title>
+<meta name="description" content="Xoltrim is a digital studio in Egypt. We design and build web platforms, internal systems, stores and the interfaces in front of them.">
+<meta name="theme-color" content="#082626">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%2354BEB0' fill-rule='evenodd' d='M256 31 L450.86 143.5 L450.86 368.5 L256 481 L61.14 368.5 L61.14 143.5 Z M284.8 104.8 L176.8 277.6 L248.8 277.6 L220 407.2 L342.4 227.2 L263.2 227.2 L299.2 104.8 Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg1:#082626; --bg2:#0B4D49; --bg3:#147166;
+  --mint:#54BEB0; --white:#FFFFFF; --soft:#BFF7EE;
+  --line:rgba(191,247,238,.14);
+  --gutter:clamp(20px,5vw,64px);
+  --display:'Syne',system-ui,sans-serif;
+  --text:'Inter',system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg1);color:var(--soft);
+  font-family:var(--text);font-size:17px;line-height:1.65;font-weight:400;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:800;color:var(--white);line-height:1.02;letter-spacing:-.015em}
+::selection{background:var(--mint);color:#052A27}
+
+/* ---------- background ---------- */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg1)}
+.bg-gradient{position:absolute;inset:0;background:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 48%,var(--bg3) 100%)}
+.bg-dots{
+  position:absolute;inset:0;opacity:.5;
+  background-image:radial-gradient(rgba(191,247,238,.30) 1px,transparent 1px);
+  background-size:24px 24px;
+  -webkit-mask-image:radial-gradient(ellipse at 30% 25%,#000 0%,rgba(0,0,0,.35) 55%,transparent 85%);
+  mask-image:radial-gradient(ellipse at 30% 25%,#000 0%,rgba(0,0,0,.35) 55%,transparent 85%);
+}
+.bg-arcs{
+  position:absolute;width:1500px;height:1500px;right:-560px;top:-680px;
+  animation:spin 160s linear infinite;transform-origin:50% 50%;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spotlight{
+  position:fixed;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;
+  border-radius:50%;pointer-events:none;opacity:0;transition:opacity .6s ease;
+  background:radial-gradient(circle,rgba(84,190,176,.13),rgba(84,190,176,0) 68%);
+}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:50;height:70px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 var(--gutter);
+  border-bottom:1px solid transparent;transition:background .3s ease,border-color .3s ease,backdrop-filter .3s ease;
+}
+.nav.scrolled{background:rgba(8,38,38,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--line)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-hex{width:26px;height:26px;flex:none}
+.brand-word{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.30em;color:var(--white)}
+.nav-links{display:flex;align-items:center;gap:clamp(16px,2.6vw,36px)}
+.nav-links a{
+  position:relative;font-size:10.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--soft);padding:6px 0;transition:color .2s ease;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--mint);
+  transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1);
+}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{transform:scaleX(1)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:100svh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:120px var(--gutter) 96px;
+}
+.hero-inner{width:min(1240px,100%);margin:auto}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:10.5px;font-weight:500;letter-spacing:.30em;text-transform:uppercase;color:var(--soft);
+}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--mint);flex:none;box-shadow:0 0 0 3px rgba(84,190,176,.18)}
+.wordmark{
+  font-size:clamp(38px,12.4vw,170px);line-height:.86;letter-spacing:-.04em;text-indent:.02em;
+  margin:22px 0 0;color:var(--white);
+}
+.rule{display:block;width:72px;height:3px;background:var(--mint);margin:26px auto 0;border-radius:2px}
+.hero-sub{max-width:640px;margin:28px auto 0;font-size:clamp(15px,1.5vw,18px);line-height:1.65;color:var(--soft)}
+.hero-ar{
+  max-width:620px;margin:18px auto 0;font-family:'IBM Plex Sans Arabic',var(--text);
+  font-size:clamp(14px,1.35vw,16.5px);line-height:1.9;color:rgba(191,247,238,.72);
+}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 26px;
+  background:var(--mint);color:#042523;border:1px solid var(--mint);border-radius:2px;
+  font-family:var(--text);font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  transition:background .2s ease,color .2s ease,transform .2s ease,border-color .2s ease;
+}
+.btn:hover{background:#6FD3C5;border-color:#6FD3C5;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--white);border-color:rgba(191,247,238,.34)}
+.btn-ghost:hover{background:transparent;color:var(--mint);border-color:var(--mint);transform:translateY(-1px)}
+.btn-big{height:56px;padding:0 32px;font-size:11.5px}
+
+.hero-foot{
+  position:absolute;left:var(--gutter);right:var(--gutter);bottom:30px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:rgba(191,247,238,.55);
+}
+.scroll-cue{display:inline-flex;align-items:center;gap:10px;color:rgba(191,247,238,.7)}
+.cue-line{display:block;width:38px;height:1px;background:var(--mint);transform-origin:left;animation:pull 2.4s ease-in-out infinite}
+@keyframes pull{0%,100%{transform:scaleX(.35);opacity:.5}50%{transform:scaleX(1);opacity:1}}
+
+.rail{
+  position:fixed;top:50%;z-index:20;
+  font-size:9.5px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:rgba(191,247,238,.42);
+  writing-mode:vertical-rl;pointer-events:none;
+}
+.rail-left{left:calc(var(--gutter) - 22px);transform:translateY(-50%) rotate(180deg)}
+.rail-right{right:calc(var(--gutter) - 22px);transform:translateY(-50%)}
+
+/* ---------- marquee ---------- */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;background:rgba(8,38,38,.18)}
+.marquee-track{
+  display:flex;align-items:center;gap:26px;white-space:nowrap;width:max-content;
+  font-family:var(--display);font-weight:800;font-size:clamp(20px,2.6vw,36px);
+  text-transform:uppercase;letter-spacing:.02em;color:rgba(191,247,238,.22);
+  animation:slide 46s linear infinite;
+}
+.marquee-track .sep{color:var(--mint);opacity:.6}
+@keyframes slide{to{transform:translateX(-33.333%)}}
+
+/* ---------- sections ---------- */
+.section{padding:clamp(72px,9vw,128px) var(--gutter)}
+.section>.sec-head,.section>h2,.section>.studio-grid,.section>.caps,.section>.work-list,.section>.steps,.section>.contact-box{width:min(1240px,100%);margin-left:auto;margin-right:auto}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.sec-head .num{font-size:10.5px;font-weight:600;letter-spacing:.2em;color:var(--mint)}
+.sec-head .label{font-size:10.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:rgba(191,247,238,.66)}
+.sec-head::after{content:'';flex:1;height:1px;background:var(--line)}
+.section h2{font-size:clamp(28px,4.2vw,54px);max-width:22ch;margin-bottom:clamp(32px,4vw,56px)}
+
+/* ---------- studio ---------- */
+.studio-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,80px);align-items:start}
+.lede{font-size:clamp(17px,1.7vw,21px);line-height:1.6;color:var(--white);margin-bottom:20px}
+.studio-grid p{color:rgba(191,247,238,.78);font-size:15.5px}
+.studio-grid .ar{font-family:'IBM Plex Sans Arabic',var(--text);font-size:15.5px;line-height:2;color:rgba(191,247,238,.72);text-align:right}
+.facts{margin-top:30px;border-top:1px solid var(--line)}
+.facts>div{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(191,247,238,.55);padding-top:2px}
+.facts dd{font-size:13.5px;color:var(--white);text-align:right}
+
+/* ---------- capabilities ---------- */
+.caps{border-top:1px solid var(--line)}
+.cap{
+  display:grid;grid-template-columns:48px minmax(0,1fr) 300px;align-items:center;gap:clamp(20px,3vw,44px);
+  padding:clamp(20px,2.6vw,32px) 16px;border-bottom:1px solid var(--line);
+  transition:background .35s ease,padding-left .35s ease;
+}
+.cap:hover{background:linear-gradient(90deg,rgba(84,190,176,.12),rgba(84,190,176,0) 70%);padding-left:26px}
+.cap-num{font-size:10.5px;font-weight:600;letter-spacing:.2em;color:rgba(191,247,238,.5)}
+.cap-word{font-size:clamp(30px,4.4vw,62px);text-transform:uppercase;letter-spacing:-.02em;transition:color .3s ease}
+.cap:hover .cap-word{color:var(--mint)}
+.cap-text{font-size:14.5px;line-height:1.6;color:rgba(191,247,238,.72);max-width:300px}
+
+
+/* ---------- statement ---------- */
+.statement{
+  padding:clamp(70px,9vw,130px) var(--gutter);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(8,38,38,.34),rgba(8,38,38,.10));
+  text-align:center;
+}
+.statement-line{
+  width:min(1100px,100%);margin:0 auto;
+  font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,86px);
+  line-height:1.04;letter-spacing:-.025em;color:var(--white);
+}
+.statement-line em{font-style:normal;color:var(--mint)}
+.statement-ar{
+  margin:22px auto 0;font-family:'IBM Plex Sans Arabic',var(--text);
+  font-size:clamp(14px,1.6vw,18px);color:rgba(191,247,238,.7);
+}
+
+/* ---------- work ---------- */
+.work-list{border-top:1px solid var(--line)}
+.work-link{
+  display:grid;grid-template-columns:64px 1fr 190px;gap:clamp(16px,3vw,40px);
+  padding:clamp(24px,3.2vw,38px) 16px;border-bottom:1px solid var(--line);
+  transition:background .35s ease,padding-left .35s ease;
+}
+a.work-link:hover{background:linear-gradient(90deg,rgba(84,190,176,.10),rgba(84,190,176,0) 75%);padding-left:26px}
+a.work-link:hover .work-name{color:var(--mint)}
+.work-idx{font-size:10.5px;font-weight:600;letter-spacing:.2em;color:var(--mint);padding-top:8px}
+.work-name{font-size:clamp(24px,3vw,40px);line-height:1.05;transition:color .3s ease}
+.work-desc{max-width:66ch;margin-top:10px;font-size:14.8px;line-height:1.62;color:rgba(191,247,238,.76)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tags li{
+  font-size:9.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(191,247,238,.8);border:1px solid rgba(84,190,176,.32);border-radius:2px;padding:5px 8px;
+}
+.work-side{display:flex;flex-direction:column;align-items:flex-end;gap:14px;padding-top:8px;text-align:right}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.status.live{color:var(--mint)}
+.status-dot{width:5px;height:5px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(84,190,176,.18)}
+.status.none{color:rgba(191,247,238,.42);border:1px solid rgba(191,247,238,.16);border-radius:2px;padding:5px 8px}
+.work-go{
+  display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:600;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--white);border-bottom:1px solid rgba(84,190,176,.5);padding-bottom:4px;
+}
+
+/* ---------- process ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px)}
+.step{border-top:1px solid var(--line);padding-top:20px}
+.step-num{display:block;font-size:10.5px;font-weight:600;letter-spacing:.2em;color:var(--mint);margin-bottom:14px}
+.step h3{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:0;margin-bottom:10px}
+.step p{font-size:14px;line-height:1.62;color:rgba(191,247,238,.72)}
+
+/* ---------- contact ---------- */
+.contact{padding-bottom:clamp(80px,9vw,130px)}
+.contact-box{
+  text-align:center;border:1px solid var(--line);border-radius:4px;
+  padding:clamp(44px,6vw,84px) clamp(22px,4vw,48px);
+  background:radial-gradient(ellipse at 50% 0%,rgba(84,190,176,.16),rgba(84,190,176,0) 62%),rgba(8,38,38,.35);
+}
+.contact-box h2{margin:18px auto 0;font-size:clamp(30px,5vw,62px);max-width:16ch}
+.contact-sub{max-width:46ch;margin:20px auto 0;font-size:15.5px;color:rgba(191,247,238,.78)}
+.contact-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.contact-ar{margin-top:22px;font-family:'IBM Plex Sans Arabic',var(--text);font-size:14.5px;line-height:1.9;color:rgba(191,247,238,.6)}
+
+/* ---------- footer ---------- */
+.footer{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  padding:30px var(--gutter);border-top:1px solid var(--line);
+  font-size:11px;letter-spacing:.06em;color:rgba(191,247,238,.55);
+}
+.footer-brand{display:flex;align-items:center;gap:10px;color:rgba(191,247,238,.8)}
+.footer-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.footer-links a{color:rgba(191,247,238,.72);border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.footer-links a:hover{color:var(--mint);border-bottom-color:var(--mint)}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:1;transform:none;transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+.js .reveal{opacity:0;transform:translateY(22px)}
+.reveal.d1{transition-delay:.09s}
+.reveal.d2{transition-delay:.18s}
+.reveal.d3{transition-delay:.27s}
+.reveal.d4{transition-delay:.36s}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .rail{display:none}
+  .cap{grid-template-columns:44px minmax(0,1fr) 260px}
+}
+@media (max-width:900px){
+  .studio-grid{grid-template-columns:1fr}
+  .studio-grid .ar{text-align:right}
+  .cap{grid-template-columns:1fr;gap:10px;padding:22px 0}
+  .cap:hover{padding-left:0}
+  .cap-num{display:none}
+  .cap-text{font-size:14px}
+  .work-link{grid-template-columns:1fr;gap:14px;padding:26px 0}
+  a.work-link:hover{padding-left:0}
+  .work-idx{padding-top:0}
+  .work-side{flex-direction:row;align-items:center;justify-content:space-between;width:100%;padding-top:4px}
+  .steps{grid-template-columns:repeat(2,1fr);gap:28px}
+  .section h2{max-width:26ch}
+}
+@media (max-width:600px){
+  .nav{height:62px}
+  .brand-word{font-size:11.5px;letter-spacing:.26em}
+  .brand-hex{width:22px;height:22px}
+  .nav-links{gap:14px}
+  .nav-links a{font-size:9px;letter-spacing:.18em}
+  .hero{padding:96px 20px 88px}
+  .hero-sub{font-size:15px}
+  .hero-cta{gap:10px}
+  .btn{height:46px;padding:0 20px;font-size:10px}
+  .hero-foot{font-size:8.5px;letter-spacing:.12em;gap:12px}
+  .hero-foot>span{max-width:62%;line-height:1.5}
+  .steps{grid-template-columns:1fr;gap:24px}
+  .work-name{font-size:26px}
+  .work-desc{font-size:14.5px}
+  .footer{font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+
+</style>
+</head>
+<body>
+
+<!-- background layers -->
+<div class="bg" aria-hidden="true">
+  <div class="bg-gradient"></div>
+  <div class="bg-dots"></div>
+  <svg class="bg-arcs" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke="#54BEB0">
+      <circle cx="600" cy="600" r="180" stroke-opacity=".30" stroke-width="1"/>
+      <circle cx="600" cy="600" r="300" stroke-opacity=".22" stroke-width="1"/>
+      <circle cx="600" cy="600" r="420" stroke-opacity=".16" stroke-width="1"/>
+      <circle cx="600" cy="600" r="540" stroke-opacity=".11" stroke-width="1"/>
+      <circle cx="600" cy="600" r="660" stroke-opacity=".07" stroke-width="1"/>
+    </g>
+  </svg>
+  <div class="spotlight" id="spotlight"></div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Xoltrim home">
+    <svg class="brand-hex" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><path fill="#54BEB0" fill-rule="evenodd" d="M256 31 L450.86 143.5 L450.86 368.5 L256 481 L61.14 368.5 L61.14 143.5 Z M284.8 104.8 L176.8 277.6 L248.8 277.6 L220 407.2 L342.4 227.2 L263.2 227.2 L299.2 104.8 Z"/></svg>
+    <span class="brand-word">XOLTRIM</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#studio">Studio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="rail rail-left" aria-hidden="true">Digital studio</span>
+    <span class="rail rail-right" aria-hidden="true">Cairo · EG</span>
+
+    <div class="hero-inner">
+      <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>Xoltrim — digital studio</p>
+      <h1 class="wordmark reveal d1">XOLTRIM</h1>
+      <span class="rule reveal d1" aria-hidden="true"></span>
+      <p class="hero-sub reveal d2">Websites and the systems behind them. We design and build both halves: the site people see, and the data, accounts and screens that keep it running.</p>
+      <p class="hero-ar reveal d2" lang="ar" dir="rtl">مواقع وأنظمة بتشغّل شغلك.</p>
+      <div class="hero-cta reveal d3">
+        <a class="btn" href="#work">See the work</a>
+        <a class="btn btn-ghost" href="#contact">Start a project</a>
+      </div>
+    </div>
+
+    <div class="hero-foot reveal d4">
+      <span>A bookstore · a booking platform · an ERP</span>
+      <a class="scroll-cue" href="#studio"><span class="cue-line" aria-hidden="true"></span>Scroll</a>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Web platforms</span><span class="sep">·</span><span>Internal systems</span><span class="sep">·</span><span>Commerce</span><span class="sep">·</span><span>Interfaces</span><span class="sep">·</span>
+      <span>Web platforms</span><span class="sep">·</span><span>Internal systems</span><span class="sep">·</span><span>Commerce</span><span class="sep">·</span><span>Interfaces</span><span class="sep">·</span>
+      <span>Web platforms</span><span class="sep">·</span><span>Internal systems</span><span class="sep">·</span><span>Commerce</span><span class="sep">·</span><span>Interfaces</span><span class="sep">·</span>
+    </div>
+  </div>
+
+  <!-- STUDIO -->
+  <section class="section" id="studio">
+    <div class="sec-head reveal">
+      <span class="num">01</span>
+      <span class="label">Studio</span>
+    </div>
+    <h2 class="reveal">One team, from the first sketch to the running system.</h2>
+
+    <div class="studio-grid">
+      <div class="reveal">
+        <p class="lede">Xoltrim is a digital studio in Egypt. We build websites and the systems behind them: the interface, the data under it, and the screens your team works in every day.</p>
+        <p>The proof so far is a bookstore, a booking platform and an ERP. Different products, same job: take it from the first sketch to something that runs. We design and build both halves, so nothing gets lost between the mockup and the code.</p>
+      </div>
+      <div class="reveal d1">
+        <p class="ar" lang="ar" dir="rtl">استوديو رقمي في مصر. بنشتغل بالعربي والإنجليزي، وبناخد المنتج من أول رسمة لحد النظام اللي بيشتغل كل يوم: الواجهة، والبيانات اللي وراها، والشاشات اللي فريقك بيشتغل عليها.</p>
+        <dl class="facts">
+          <div><dt>Based</dt><dd>Egypt, working remotely</dd></div>
+          <div><dt>Languages</dt><dd>Arabic and English</dd></div>
+          <div><dt>Stack</dt><dd>React, Next.js, Node, PostgreSQL</dd></div>
+          <div><dt>Handover</dt><dd>Design files and source</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="section caps-section" id="capabilities">
+    <div class="sec-head reveal">
+      <span class="num">02</span>
+      <span class="label">What we do</span>
+    </div>
+
+    <ul class="caps">
+      <li class="cap reveal">
+        <span class="cap-num">01</span>
+        <h3 class="cap-word">Systems</h3>
+        <p class="cap-text">ERP, accounting, inventory and the dashboards that keep the numbers honest.</p>
+      </li>
+      <li class="cap reveal">
+        <span class="cap-num">02</span>
+        <h3 class="cap-word">Commerce</h3>
+        <p class="cap-text">Catalogue, cart, checkout, and the admin screens behind them.</p>
+      </li>
+      <li class="cap reveal">
+        <span class="cap-num">03</span>
+        <h3 class="cap-word">Products</h3>
+        <p class="cap-text">Booking platforms, tools and web apps with real state, auth and data.</p>
+      </li>
+      <li class="cap reveal">
+        <span class="cap-num">04</span>
+        <h3 class="cap-word">Interfaces</h3>
+        <p class="cap-text">The part people touch: layout, type, motion, Arabic and English.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="statement">
+    <p class="statement-line reveal">Websites and <em>the systems</em> behind them.</p>
+    <p class="statement-ar reveal d1" lang="ar" dir="rtl">مواقع وأنظمة بتشغّل شغلك.</p>
+  </section>
+
+  <!-- WORK -->
+  <section class="section work-section" id="work">
+    <div class="sec-head reveal">
+      <span class="num">03</span>
+      <span class="label">Selected work</span>
+    </div>
+    <h2 class="reveal">Eight builds, described by what they actually do.</h2>
+
+    <ol class="work-list">
+
+      <li class="work reveal">
+        <a class="work-link" href="https://erp-system-one-alpha.vercel.app" target="_blank" rel="noopener">
+          <span class="work-idx">01</span>
+          <div class="work-main">
+            <h3 class="work-name">Masar ERP</h3>
+            <p class="work-desc">Enterprise resource planning for trading and distribution: double-entry accounting, inventory with row-level locking, sales and purchasing, HR and payroll, and bilingual Arabic/English dashboards.</p>
+            <ul class="tags"><li>Next.js 15</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li></ul>
+          </div>
+          <div class="work-side">
+            <span class="status live"><span class="status-dot" aria-hidden="true"></span>Live</span>
+            <span class="work-go">Visit site <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </li>
+
+      <li class="work reveal">
+        <div class="work-link is-static">
+          <span class="work-idx">02</span>
+          <div class="work-main">
+            <h3 class="work-name">NileNites</h3>
+            <p class="work-desc">Booking platform: rates calculated live as you pick dates, and a printable voucher issued when the booking is confirmed.</p>
+            <ul class="tags"><li>Booking</li><li>Live pricing</li><li>Vouchers</li></ul>
+          </div>
+          <div class="work-side">
+            <span class="status none">No public demo</span>
+          </div>
+        </div>
+      </li>
+
+      <li class="work reveal">
+        <div class="work-link is-static">
+          <span class="work-idx">03</span>
+          <div class="work-main">
+            <h3 class="work-name">BookStore</h3>
+            <p class="work-desc">An online bookstore: a 36-title catalogue, cart with quantities, a promo code, signup and login, and a checkout that writes the order to PostgreSQL. Demo data, and no payment gateway is connected.</p>
+            <ul class="tags"><li>Next.js</li><li>React</li><li>PostgreSQL</li></ul>
+          </div>
+          <div class="work-side">
+            <span class="status none">No public demo</span>
+          </div>
+        </div>
+      </li>
+
+      <li class="work reveal">
+        <div class="work-link is-static">
+          <span class="work-idx">04</span>
+          <div class="work-main">
+            <h3 class="work-name">Sky</h3>
+            <p class="work-desc">A 3D weather globe: a Three.js earth you can spin, current conditions and a five-day forecast from OpenWeather, landmark fly-to, Celsius or Fahrenheit, and city search in English and Arabic.</p>
+            <ul class="tags"><li>React 19</li><li>Three.js</li><li>MUI</li></ul>
+          </div>
+          <div class="work-side">
+            <span class="status none">No public demo</span>
+          </div>
+        </div>
+      </li>
+
+      <li class="work reveal">
+        <a class="work-link" href="https://pizza-lab-dv1o.vercel.app/" target="_blank" rel="noopener">
+          <span class="work-idx">05</span>
+          <div class="work-main">
+            <h3 class="work-name">PizzaHouse</h3>
+            <p class="work-desc">A pizza ordering site: menu, a topping customiser with live pricing, a cart that survives a refresh, promo codes, delivery checkout, and a full Arabic RTL and English LTR interface.</p>
+            <ul class="tags"><li>Next.js 15</li><li>React 19</li><li>Zustand</li><li>Tailwind</li></ul>
+          </div>
+          <div class="work-side">
+            <span class="status live"><span class="status-dot" aria-hidden="true"></span>Live</span>
+            <span class="work-go">Visit site <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </li>
+
+      <li class="work reveal">
+        <a class="work-link" href="https://ai-resume-nine-tau.vercel.app/" target="_blank" rel="noopener">
+          <span class="work-idx">06</span>
+          <div class="work-main">
+            <h3 class="work-name">JobMatch AI</h3>
+            <p class="work-desc">An ATS resume tool: it reads a PDF in the browser, scores the resume against a job description, checks keyword coverage, exports a single-column PDF, and drafts a matching cover letter.</p>
+            <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>MongoDB</li></ul>
+          </div>
+          <div class="work-side">
+            <span class="status live"><span class="status-dot" aria-hidden="true"></span>Live</span>
+            <span class="work-go">Visit site <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </li>
+
+      <li class="work reveal">
+        <a class="work-link" href="https://eventy.vercel.app" target="_blank" rel="noopener">
+          <span class="work-idx">07</span>
+          <div class="work-main">
+            <h3 class="work-name">Eventy</h3>
+            <p class="work-desc">An event platform: tiered ticketing with seat quotas, venue maps you can browse, ticket emails sent on booking, and a revenue dashboard for the organiser.</p>
+            <ul class="tags"><li>Next.js 15</li><li>MUI</li><li>MongoDB</li></ul>
+          </div>
+          <div class="work-side">
+            <span class="status live"><span class="status-dot" aria-hidden="true"></span>Live</span>
+            <span class="work-go">Visit site <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </li>
+
+      <li class="work reveal">
+        <div class="work-link is-static">
+          <span class="work-idx">08</span>
+          <div class="work-main">
+            <h3 class="work-name">NeoChat</h3>
+            <p class="work-desc">An AI chat client: Gemini conversations with markdown and code rendering, image generation, voice input, and history kept in the browser.</p>
+            <ul class="tags"><li>React 19</li><li>Vite</li><li>MUI</li></ul>
+          </div>
+          <div class="work-side">
+            <span class="status none">No public demo</span>
+          </div>
+        </div>
+      </li>
+
+    </ol>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="process">
+    <div class="sec-head reveal">
+      <span class="num">04</span>
+      <span class="label">How we work</span>
+    </div>
+    <h2 class="reveal">Four moves, no surprises.</h2>
+    <ol class="steps">
+      <li class="step reveal">
+        <span class="step-num">01</span>
+        <h3>Talk</h3>
+        <p>What the business needs, who uses it, and what done looks like. Scope and time in writing before anything starts.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num">02</span>
+        <h3>Prototype</h3>
+        <p>A working version on a link you can open and click, before the real build begins.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num">03</span>
+        <h3>Build</h3>
+        <p>Weekly demos while it grows. Design and code move together, not one after the other.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num">04</span>
+        <h3>Launch</h3>
+        <p>Domain, content and every screen checked on a phone. Then support while it settles.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="contact-box reveal">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Start a project</p>
+      <h2>Have something to build?</h2>
+      <p class="contact-sub">Tell us what you are making and where it hurts. We reply within one business day.</p>
+      <div class="contact-actions">
+        <a class="btn btn-big" href="https://wa.me/201285645073" target="_blank" rel="noopener">WhatsApp +20 128 564 5073</a>
+        <a class="btn btn-ghost btn-big" href="https://www.instagram.com/xoltrim_studio/" target="_blank" rel="noopener">@xoltrim_studio</a>
+      </div>
+      <p class="contact-ar" lang="ar" dir="rtl">عندك فكرة؟ ابعتلنا تفاصيل المشروع وهنرد عليك في نفس اليوم.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">
+    <svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="true"><path fill="#54BEB0" fill-rule="evenodd" d="M256 31 L450.86 143.5 L450.86 368.5 L256 481 L61.14 368.5 L61.14 143.5 Z M284.8 104.8 L176.8 277.6 L248.8 277.6 L220 407.2 L342.4 227.2 L263.2 227.2 L299.2 104.8 Z"/></svg>
+    <span>Xoltrim — digital studio</span>
+  </div>
+  <div class="footer-links">
+    <a href="https://wa.me/201285645073" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://www.instagram.com/xoltrim_studio/" target="_blank" rel="noopener">Instagram</a>
+    <span>© <span id="year">2026</span> Xoltrim · Egypt</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* year */
+  var year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  /* nav background after scroll */
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    if (!nav) return;
+    if (window.scrollY > 24) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* reveal on scroll */
+  var items = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+    /* safety net: never leave content hidden */
+    window.setTimeout(function () {
+      items.forEach(function (el) { el.classList.add('in'); });
+    }, 1800);
+  }
+
+  /* pointer spotlight (fine pointers only) */
+  var spot = document.getElementById('spotlight');
+  if (spot && !reduced && window.matchMedia('(pointer:fine)').matches) {
+    var raf = null, tx = 0, ty = 0, cx = 0, cy = 0, active = false;
+    window.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { active = true; spot.style.opacity = '1'; cx = tx; cy = ty; }
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+    window.addEventListener('pointerleave', function () {
+      active = false; spot.style.opacity = '0';
+    });
+    function tick() {
+      cx += (tx - cx) * 0.12;
+      cy += (ty - cy) * 0.12;
+      spot.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
+      raf = Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5 ? requestAnimationFrame(tick) : null;
+    }
+  }
+})();
+
+</script>
+</body>
+</html>
